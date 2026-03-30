@@ -1,0 +1,29 @@
+# --- IDE & OS Junk ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Node.js ---
+node_modules/
+npm-debug.log*
+package-lock.json
+
+.env
+
+# --- Python ---
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# --- Project Specific ---
+uploads/*
+!uploads/.gitkeep
+.env
+
+# --- Docker ---
+.dockerignore

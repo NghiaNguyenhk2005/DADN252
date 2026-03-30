@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Waste Classifier Dashboard</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #f4f4f4; }
+        .card { background: white; padding: 20px; border-radius: 10px; display: inline-block; margin-top: 50px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        #result { font-size: 2em; font-weight: bold; color: #2c3e50; }
+        .recycle { color: #27ae60 !important; }
+        .organic { color: #e67e22 !important; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Live Waste Detection</h1>
+        <div id="result">Waiting for camera...</div>
+        <p id="time"></p>
+    </div>
+
+    <script>
+        const socket = io();
+        const resultDiv = document.getElementById('result');
+        const timeDiv = document.getElementById('time');
+
+        socket.on('waste_detected', (data) => {
+            resultDiv.innerText = data.label;
+            timeDiv.innerText = "Detected at: " + data.time;
+            
+            // Change color based on result
+            resultDiv.className = data.label.toLowerCase() === 'recycle' ? 'recycle' : 'organic';
+        });
+    </script>
+</body>
+</html>
