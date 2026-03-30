@@ -83,7 +83,7 @@ JWT_SECRET=your_random_secure_string
 
 ### 3️⃣ Install Dependencies
 
-#### Create virtual environment
+#### Create virtual environment (`DADN252/`)
 
 ```bash
 python -m venv venv
